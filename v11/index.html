@@ -1005,7 +1005,7 @@ a.win:hover b{text-decoration:underline}
 (function(){
  "use strict";
  var WA="971522352234";
- var LOG_ENDPOINT="https://vmi3237682.contaboserver.net/webhook/cv-lp-tap";   // n8n webhook: logs ref + gclid per WhatsApp click (see 03-Tracking-Setup.md)
+ var LOG_ENDPOINT="";   // n8n webhook: logs ref + gclid per WhatsApp click (see 03-Tracking-Setup.md)
  var dl=window.dataLayer=window.dataLayer||[];
  function push(o){try{dl.push(o)}catch(e){}}
  var MSG={
@@ -1047,7 +1047,7 @@ a.win:hover b{text-decoration:underline}
  };
  var qs=new URLSearchParams(location.search);
  var variant=(qs.get("s")||"").toLowerCase();
- var internal=false;
+ var internal=true; try{localStorage.setItem("cv_internal","1")}catch(e){}
  try{ if(qs.get("internal")==="1") localStorage.setItem("cv_internal","1"); if(qs.get("internal")==="0") localStorage.removeItem("cv_internal"); internal=localStorage.getItem("cv_internal")==="1"; }catch(e){}
  var TT=internal?"internal":"external";
  if(HERO[variant]){
