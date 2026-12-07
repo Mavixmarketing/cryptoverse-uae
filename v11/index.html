@@ -1100,7 +1100,7 @@ a.win:hover b{text-decoration:underline}
   modal.classList.add("open"); document.addEventListener("keydown",escClose);
   setTimeout(function(){ var b=modal.querySelector("#wa-open"); if(b) b.focus(); },50);
  }
- function waUrl(svc){ return "https://wa.me/"+WA+"?text="+encodeURIComponent((MSG[svc]||MSG.general)+"\n\n(Ref "+ref+")"); }
+ function waUrl(svc){ return "https://wa.me/"+WA+"?text="+encodeURIComponent((MSG[svc]||MSG.general)+"\nYou can call me on this number.\n\n(Ref "+ref+")"); }
  document.querySelectorAll("[data-wa]").forEach(function(a){
   function upd(){ a.href=waUrl(a.getAttribute("data-svc")); }
   upd(); a.target="_blank"; a.rel="noopener";
