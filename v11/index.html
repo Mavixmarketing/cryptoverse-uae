@@ -701,6 +701,31 @@ a.win:hover b{text-decoration:underline}
 .costnote{margin-top:14px;font-size:.88rem;color:var(--muted)}
 .trustline{margin:10px 0 0;font-size:.86rem;color:#C9C9D2}
 .trustline a{color:inherit}
+
+.glance{cursor:pointer;transition:border-color .2s}
+.glance:hover{border-color:rgba(242,169,0,.6)}
+.qans{display:grid;gap:10px;margin-top:26px}
+@media(min-width:760px){.qans{grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}}
+.qa2{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:13px 16px}
+.qa2 b{display:block;color:#fff;font-family:var(--h);font-size:.98rem}
+.qa2 p{margin:3px 0 0;color:#C9C9D2;font-size:.9rem;line-height:1.45}
+@media(max-width:999px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+.todo{white-space:normal}
+@media(max-width:699px){
+ .hero{padding-top:104px}
+ .hero-grid{gap:18px}
+ .hero .pill{display:none}
+ .hero h1{font-size:2rem;margin-bottom:14px}
+ .hero .lead{font-size:1rem;margin-bottom:20px}
+ .hero .trust{margin-top:12px}
+ .hero-side{margin-top:0!important}
+ .hero-side .w1{display:none}
+ .glance{padding:15px 18px}
+ .glance dl{margin-top:6px}
+ .glance dl div{padding:9px 0}
+ .glance .src{display:none}
+ .glance dd{font-size:1.18rem}
+}
 </style>
 </head>
 <body>
@@ -750,6 +775,7 @@ a.win:hover b{text-decoration:underline}
   </aside>
   </div>
  </div>
+<div class="wrap qans" aria-label="Quick answers"><div class="qa2"><b>Can you help with a bank account?</b><p>Yes. We prepare your onboarding pack and introduce you to banks, EMIs and exchanges that work with licensed crypto firms.</p></div><div class="qa2"><b>How long does it take?</b><p>Most VARA licences take 6 to 12 months from first filing.</p></div><div class="qa2"><b>What will it cost in total?</b><p><span class="todo">VARA's fees and paid-up capital, plus company setup and our legal fee. Our fee is quoted in writing before we start.</span></p></div></div>
 <div class="wrap regs-wrap"><div class="regs" aria-label="Regulators we cover"><span class="regs-l">Regulators we cover</span><ul class="regs-row"><li class="r-vara"><img src="../assets/reg/vara.webp" alt="VARA, Virtual Assets Regulatory Authority, Dubai" width="372" height="120" loading="lazy"></li><li class="r-cma"><img src="../assets/reg/cma.webp" alt="CMA, Capital Market Authority, UAE" width="368" height="120" loading="lazy"></li><li class="r-dfsa"><img src="../assets/reg/dfsa.webp" alt="DFSA, Dubai Financial Services Authority, DIFC" width="184" height="120" loading="lazy"></li><li class="r-fsra"><img src="../assets/reg/fsra.webp" alt="FSRA, Financial Services Regulatory Authority, ADGM" width="458" height="120" loading="lazy"></li><li class="r-cbuae"><img src="../assets/reg/cbuae.webp" alt="CBUAE, Central Bank of the UAE" width="497" height="120" loading="lazy"></li></ul></div></div>
 </section>
 <div class="statwrap"><div class="wrap"><div class="statcard"><div class="st"><span class="sti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></span><div><b>10+</b><span>years in legal practice</span></div></div><div class="st"><span class="sti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg></span><div><b>10+</b><span>licences secured</span></div></div><div class="st"><span class="sti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M12 2 20 7H4z"/></svg></span><div><b>5</b><span>UAE regulators covered</span></div></div><div class="st"><span class="sti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg></span><div><b>25+</b><span>banking and industry partners</span></div></div><div class="st"><span class="sti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></span><div><b>5.0</b><span>rating on Google</span></div></div></div></div></div>
@@ -1129,5 +1155,6 @@ a.win:hover b{text-decoration:underline}
  } else { document.querySelectorAll(".rv").forEach(function(el){el.classList.add("in")}); st.classList.add("show"); }
 })();
 </script>
+<script>(function(){var g=document.querySelector(".glance");if(!g)return;g.addEventListener("click",function(e){if(e.target.closest("a,button,summary"))return;var b=g.querySelector("[data-wa]");if(b)b.click();});})();</script>
 </body>
 </html>
