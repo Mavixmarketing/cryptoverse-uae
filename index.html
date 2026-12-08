@@ -968,6 +968,7 @@ a.win:hover b{text-decoration:underline}
  var ref; try{ref=sessionStorage.getItem("cv_ref")}catch(e){}
  if(!ref){ref="CV-"+Math.random().toString(36).slice(2,6).toUpperCase(); try{sessionStorage.setItem("cv_ref",ref)}catch(e){}}
  function logTap(action,svc,loc){
+  try{ if(typeof window.clarity==="function"){ window.clarity("set","cv_ref",ref); window.clarity("set","cv_press",action); window.clarity("event",action); window.clarity("upgrade",action); } }catch(e){}
   if(!LOG_ENDPOINT) return;
   var body=JSON.stringify(Object.assign({action:action,ref:ref,service:svc||"",location:loc||"",page_variant:variant||"default",landing_url:location.href.split("#")[0],ts:new Date().toISOString(),internal:internal},attr));
   try{ if(navigator.sendBeacon&&navigator.sendBeacon(LOG_ENDPOINT,new Blob([body],{type:"text/plain"}))) return; fetch(LOG_ENDPOINT,{method:"POST",body:body,keepalive:true,mode:"no-cors"}); }catch(e){}
