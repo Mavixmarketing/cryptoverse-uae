@@ -676,6 +676,56 @@ a.win:hover b{text-decoration:underline}
 .trust .tr-n{white-space:nowrap}@media(max-width:600px){.trust .tr-x{display:block;margin-top:6px}}
 @media(max-width:1199px){.trust .dot.d2{display:none}.trust .tr-x{display:block;margin-top:6px}}@media(max-width:600px){.trust .dot{display:inline}.trust .dot.d2{display:none}}@media(max-width:420px){.hero .trust{font-size:.82rem}.trust .stars{letter-spacing:1px}}@media(max-width:360px){.btn[data-loc=process]{font-size:.9rem;padding-left:16px;padding-right:16px}}
 @media(max-width:345px){.trust .dot{display:none}.trust .tr-n{display:block;margin-top:4px}}
+
+.todo{background:#FFF1A8;outline:2px dashed #E0A800;border-radius:4px;padding:0 3px;color:#3D2A00}
+.dark .todo{color:#3D2A00}
+.pv-bar{position:sticky;top:0;z-index:999;background:#FFF1A8;color:#3D2A00;font:600 .86rem/1.4 var(--b);padding:9px 16px;text-align:center;border-bottom:1px solid #E0A800}
+.stagegrid{display:grid;gap:12px;margin-top:26px}
+@media(min-width:700px){.stagegrid{grid-template-columns:1fr 1fr 1fr}}
+.stagegrid .qa small{display:block;font-family:var(--b);font-weight:400;color:var(--muted);font-size:.86rem;margin-top:3px}
+.stall{display:grid;gap:14px;margin-top:28px}
+@media(min-width:760px){.stall{grid-template-columns:1fr 1fr 1fr}}
+.stall div{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.stall b{display:block;font-family:var(--h);color:var(--text);font-size:1.02rem;margin-bottom:6px}
+.stall p{margin:0;font-size:.94rem;color:var(--muted)}
+.stuck{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:20px 22px;border-radius:var(--r-lg);background:var(--black);color:#E9E9EE}
+.stuck b{color:var(--gold);font-family:var(--h);font-size:1.08rem}
+.stuck p{margin:4px 0 0;color:#C9C9D2;font-size:.95rem;max-width:60ch}
+.team{display:grid;gap:16px;margin-top:28px}
+@media(min-width:760px){.team{grid-template-columns:repeat(3,1fr)}}
+.lawyer{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:22px}
+.lawyer .av{width:64px;height:64px;border-radius:50%;background:var(--gold-soft);display:grid;place-items:center;font-family:var(--h);font-weight:700;color:var(--gold-text);margin-bottom:12px}
+.lawyer b{display:block;font-family:var(--h);font-size:1.06rem;color:var(--text)}
+.lawyer small{display:block;color:var(--gold-text);font-weight:600;margin:2px 0 8px}
+.lawyer p{margin:0;font-size:.93rem;color:var(--muted)}
+.costnote{margin-top:14px;font-size:.88rem;color:var(--muted)}
+.trustline{margin:10px 0 0;font-size:.86rem;color:#C9C9D2}
+.trustline a{color:inherit}
+
+.glance{cursor:pointer;transition:border-color .2s}
+.glance:hover{border-color:rgba(242,169,0,.6)}
+.qans{display:grid;gap:10px;margin-top:26px}
+@media(min-width:760px){.qans{grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}}
+.qa2{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:13px 16px}
+.qa2 b{display:block;color:#fff;font-family:var(--h);font-size:.98rem}
+.qa2 p{margin:3px 0 0;color:#C9C9D2;font-size:.9rem;line-height:1.45}
+@media(max-width:999px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+.todo{white-space:normal}
+@media(max-width:699px){
+ .hero{padding-top:104px}
+ .hero-grid{gap:18px}
+ .hero .pill{display:none}
+ .hero h1{font-size:2rem;margin-bottom:14px}
+ .hero .lead{font-size:1rem;margin-bottom:20px}
+ .hero .trust{margin-top:12px}
+ .hero-side{margin-top:0!important}
+ .hero-side .w1{display:none}
+ .glance{padding:15px 18px}
+ .glance dl{margin-top:6px}
+ .glance dl div{padding:9px 0}
+ .glance .src{display:none}
+ .glance dd{font-size:1.18rem}
+}
 </style>
 </head>
 <body>
@@ -705,7 +755,8 @@ a.win:hover b{text-decoration:underline}
    <div class="cta-row">
     <a class="btn btn-wa btn-xl" href="#" data-wa data-svc="hero" data-loc="hero" id="h-cta"><svg><use href="#wa"/></svg><span id="h-cta-t">Chat with a crypto lawyer</span></a>
    </div>
-   <p class="trust"><span class="tr-n"><span class="stars" aria-label="5 out of 5">★★★★★</span> 5.0 on Google</span> <span class="dot">·</span> <span class="tr-n">10+ licences secured</span> <span class="dot d2">·</span> <span class="tr-n tr-x">Free 30&#8209;minute discovery call</span></p>
+   <p class="trustline">Confidential</p>
+   <p class="trust"><a class="tr-n" href="https://www.google.com/maps/search/?api=1&amp;query=Cryptoverse%20Legal%20Consultancy" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"><span class="stars" aria-label="5 out of 5">★★★★★</span> 5.0 on Google</a> <span class="dot">·</span> <span class="tr-n">10+ licences secured</span> <span class="dot d2">·</span> <span class="tr-n tr-x">Free 30&#8209;minute discovery call</span></p>
   </div>
   <div class="hero-side">
   <a class="win w1" href="#proof"><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg></span><div><b>VARA Exchange licence</b><small>secured for a client</small></div></a>
@@ -723,6 +774,7 @@ a.win:hover b{text-decoration:underline}
   </aside>
   </div>
  </div>
+<div class="wrap qans" aria-label="Quick answers"><div class="qa2"><b>Can you help with a bank account?</b><p>Yes. We prepare your onboarding pack and introduce you to banks, EMIs and exchanges that work with licensed crypto firms.</p></div><div class="qa2"><b>How long does it take?</b><p>Most VARA licences take 6 to 12 months from first filing.</p></div><div class="qa2"><b>What will it cost in total?</b><p>VARA's fees and paid-up capital, plus company setup and our legal fee. Our fee is quoted in writing before we start.</p></div></div>
 <div class="wrap regs-wrap"><div class="regs" aria-label="Regulators we cover"><span class="regs-l">Regulators we cover</span><ul class="regs-row"><li class="r-vara"><img src="assets/reg/vara.webp" alt="VARA, Virtual Assets Regulatory Authority, Dubai" width="372" height="120" loading="lazy"></li><li class="r-cma"><img src="assets/reg/cma.webp" alt="CMA, Capital Market Authority, UAE" width="368" height="120" loading="lazy"></li><li class="r-dfsa"><img src="assets/reg/dfsa.webp" alt="DFSA, Dubai Financial Services Authority, DIFC" width="184" height="120" loading="lazy"></li><li class="r-fsra"><img src="assets/reg/fsra.webp" alt="FSRA, Financial Services Regulatory Authority, ADGM" width="458" height="120" loading="lazy"></li><li class="r-cbuae"><img src="assets/reg/cbuae.webp" alt="CBUAE, Central Bank of the UAE" width="497" height="120" loading="lazy"></li></ul></div></div>
 </section>
 <div class="statwrap"><div class="wrap"><div class="statcard"><div class="st"><span class="sti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></span><div><b>10+</b><span>years in legal practice</span></div></div><div class="st"><span class="sti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg></span><div><b>10+</b><span>licences secured</span></div></div><div class="st"><span class="sti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M12 2 20 7H4z"/></svg></span><div><b>5</b><span>UAE regulators covered</span></div></div><div class="st"><span class="sti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg></span><div><b>25+</b><span>banking and industry partners</span></div></div><div class="st"><span class="sti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></span><div><b>5.0</b><span>rating on Google</span></div></div></div></div></div>
@@ -745,6 +797,22 @@ a.win:hover b{text-decoration:underline}
  </div>
 </section>
 
+
+<section id="stage" style="padding-top:0">
+ <div class="wrap">
+  <div class="lbl">Where are you now?</div>
+  <h2 class="big">Tell us your stage. We'll tell you the next step.</h2>
+  <p class="sub">Tap the one that fits. Your WhatsApp message says where you are, so the first reply is already about your file.</p>
+  <div class="stagegrid">
+   <a class="qa" href="#" data-wa data-svc="st_explore" data-loc="stage"><span>Exploring the UAE<small>Which route fits our business?</small></span><svg><use href="#wa"/></svg></a>
+   <a class="qa" href="#" data-wa data-svc="st_model" data-loc="stage"><span>We know our model<small>Need the right regulator</small></span><svg><use href="#wa"/></svg></a>
+   <a class="qa" href="#" data-wa data-svc="st_ati" data-loc="stage"><span>We have an ATI<small>Preparing the Stage 2 application</small></span><svg><use href="#wa"/></svg></a>
+   <a class="qa" href="#" data-wa data-svc="st_submitted" data-loc="stage"><span>Already submitted<small>The regulator sent questions</small></span><svg><use href="#wa"/></svg></a>
+   <a class="qa" href="#" data-wa data-svc="st_licensed" data-loc="stage"><span>Already licensed<small>Need compliance support</small></span><svg><use href="#wa"/></svg></a>
+   <a class="qa" href="#" data-wa data-svc="st_second" data-loc="stage"><span>Second opinion<small>On a file another firm prepared</small></span><svg><use href="#wa"/></svg></a>
+  </div>
+ </div>
+</section>
 <section id="services">
  <div class="wrap">
   <div class="lbl">What we can help with</div>
@@ -847,17 +915,55 @@ a.win:hover b{text-decoration:underline}
  </div>
 </section>
 
+
+<section id="costs">
+ <div class="wrap">
+  <div class="lbl">VARA costs by activity · 2026</div>
+  <h2 class="big">What VARA charges, <span class="gtxt">before you commit</span></h2>
+  <p class="sub">Regulator fees and minimum capital per activity. These are VARA's numbers, not ours. Our own fees are quoted in writing before we start.</p>
+  <div class="cmp-wrap"><table class="cmp" style="min-width:620px">
+   <thead><tr><th>Activity</th><th>To apply</th><th>Each year</th><th>Paid-up capital from</th></tr></thead>
+   <tbody>
+    <tr><th>Advisory</th><td>AED 40,000</td><td>AED 80,000</td><td>AED 100,000</td></tr>
+    <tr><th>Broker-dealer</th><td>AED 100,000</td><td>AED 200,000</td><td>AED 400,000 with a VARA-licensed custodian, otherwise AED 600,000</td></tr>
+    <tr><th>Custody</th><td>AED 100,000</td><td>AED 200,000</td><td>AED 600,000</td></tr>
+    <tr><th>Exchange</th><td>AED 100,000</td><td>AED 200,000</td><td>AED 800,000 with a VARA-licensed custodian, otherwise AED 1.5 million</td></tr>
+    <tr><th>Lending and borrowing</th><td>AED 100,000</td><td>AED 200,000</td><td>AED 500,000</td></tr>
+    <tr><th>Management and investment</th><td>AED 100,000</td><td>AED 200,000</td><td>AED 280,000 with a VARA-licensed custodian, otherwise AED 500,000</td></tr>
+    <tr><th>Transfer and settlement</th><td>AED 40,000</td><td>AED 80,000</td><td>AED 500,000</td></tr>
+   </tbody></table></div>
+  <p class="costnote">Paid-up capital is money your company holds, not a fee, and VARA can ask for more (15 to 25% of yearly running costs) if that is higher. Each extra activity adds half of the lower application fee. Not included above: company setup, office, staff, insurance and our legal fees. Updated December 2026 · Source: VARA Rulebook</p>
+  <div style="margin-top:20px"><a class="btn btn-gold" href="#" data-wa data-svc="cost_sheet" data-loc="costs"><svg><use href="#wa"/></svg>Send me the 2026 VARA cost sheet for my activity</a></div>
+ </div>
+</section>
+
+<section id="stall" style="background:var(--paper)">
+ <div class="wrap">
+  <div class="lbl">Where applications need more work</div>
+  <h2 class="big">Common reasons VARA applications need more work</h2>
+  <p class="sub">VARA works in two stages: Approval to Incorporate (ATI), then the full licence application, where it can give feedback, hold interviews and ask for more documents. These are the areas that most often need clarifying, and the ones we work through with you.</p>
+  <div class="stall">
+   <div><b>Activities that don't match the business</b><p>Applying for activities that don't match what you actually do means rework later. We map your model first.</p></div>
+   <div><b>Business model and flow of funds</b><p>VARA needs to see how money and client assets move, and who holds them. Unclear custody or flows lead to more questions.</p></div>
+   <div><b>Ownership and governance</b><p>Ownership, beneficial owners, senior management and governance often need more detail than founders expect.</p></div>
+   <div><b>Plan and policies that match how you'll run</b><p>The business plan and AML/CFT policies must describe how your platform will actually operate, including the Travel Rule.</p></div>
+   <div><b>Key people ready</b><p>Fit-and-proper documents, your compliance officer and MLRO need to be in place before VARA reviews them.</p></div>
+   <div><b>Stage 2 after the ATI</b><p>The full licence application comes after the ATI. Feedback, interviews and document requests are normal at this stage. We prepare you for them.</p></div>
+  </div>
+  <div class="stuck"><div><b>Have an ATI, or questions from VARA?</b><p>Tell us where your file is and we'll tell you what's likely needed next. VARA decides every application; nobody can promise approval.</p></div><a class="btn btn-wa" href="#" data-wa data-svc="st_stuck" data-loc="stall"><svg><use href="#wa"/></svg>Ask about my application</a></div>
+ </div>
+</section>
 <section class="dark" id="process">
  <div class="wrap">
   <div class="lbl">How it works</div>
   <h2 class="big">From first message to licence, in five steps</h2>
   <p class="sub">You run the business. We prepare, file and answer the regulator.</p>
   <div class="steps">
-   <div class="step rv"><span class="stp-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span><h3>Free 30&#8209;minute discovery call</h3><p>Your model, the right regulator, budget and timeline.</p></div>
-   <div class="step rv"><span class="stp-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/></svg></span><h3>Company set-up</h3><p>VARA's initial approval, then the entity, shareholding and key people.</p></div>
-   <div class="step rv"><span class="stp-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span><h3>Your application pack</h3><p>Regulatory business plan, AML/CFT manual, policies, fit-and-proper documents.</p></div>
-   <div class="step rv"><span class="stp-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg></span><h3>Filing and Q&amp;A</h3><p>We submit, answer every question and keep the file moving.</p></div>
-   <div class="step rv"><span class="stp-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></span><h3>Licensed and live</h3><p>Bank accounts, compliance set-up and ongoing support.</p></div>
+   <div class="step rv"><span class="stp-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span><h3>Free 30&#8209;minute discovery call</h3><p>Your model, the right regulator, budget and timeline.</p><small>Week 1</small></div>
+   <div class="step rv"><span class="stp-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/></svg></span><h3>Company set-up</h3><p>VARA's initial approval, then the entity, shareholding and key people.</p><small>Usually weeks 2 to 8</small></div>
+   <div class="step rv"><span class="stp-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span><h3>Your application pack</h3><p>Regulatory business plan, AML/CFT manual, policies, fit-and-proper documents.</p><small>Usually weeks 4 to 12</small></div>
+   <div class="step rv"><span class="stp-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg></span><h3>Filing and Q&amp;A</h3><p>We submit, answer every question and keep the file moving.</p><small>Usually 6 to 12 months from filing</small></div>
+   <div class="step rv"><span class="stp-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></span><h3>Licensed and live</h3><p>Bank accounts, compliance set-up and ongoing support.</p><small>Ongoing</small></div>
   </div>
   <div style="margin-top:34px;text-align:center"><a class="btn btn-wa" href="#" data-wa data-svc="process" data-loc="process"><svg><use href="#wa"/></svg>Book your free 30&#8209;minute discovery call</a></div>
  </div>
@@ -899,7 +1005,7 @@ a.win:hover b{text-decoration:underline}
 </main>
 
 <footer><div class="wrap">
- <p class="f-info">Media One Tower, Dubai Media City · WhatsApp answered 24/7 · <a href="tel:+971522352234" data-track="phone" data-loc="office">+971 52 235 2234</a> · <a href="mailto:info@cryptoverselawyers.io">info@cryptoverselawyers.io</a></p>
+ <p class="f-info">CRYPTOVERSE Legal Consultancy FZ LLE · One Business Centre, Level 38, Media One Tower, Dubai Media City, Dubai, UAE · Trade licence no. 18371/2022, Fujairah Creative City Media Free Zone · <a href="tel:+971522352234" data-track="phone" data-loc="office">+971 52 235 2234</a> · <a href="mailto:info@cryptoverselawyers.io">info@cryptoverselawyers.io</a></p>
  <p>© 2026 Cryptoverse Legal Consultancy · <a href="https://www.cryptoverselawyers.io/">cryptoverselawyers.io</a> · <a href="https://www.cryptoverselawyers.io/privacy-policy/">Privacy policy</a></p>
  <p>This page gives general information, not legal advice. Regulator names are used for information only and do not imply endorsement. Cryptoverse Legal does not offer investment, trading or fund-recovery services. Dubai skyline photography: Unsplash.</p>
 </div></footer>
@@ -918,6 +1024,14 @@ a.win:hover b{text-decoration:underline}
  var dl=window.dataLayer=window.dataLayer||[];
  function push(o){try{dl.push(o)}catch(e){}}
  var MSG={
+  st_explore:"Hi Cryptoverse, we're exploring a crypto business in the UAE. Which route fits us?",
+  st_model:"Hi Cryptoverse, we have a business model and need to understand the right UAE regulator.",
+  st_ati:"Hi Cryptoverse, we have VARA's Approval to Incorporate and need help preparing the Stage 2 application.",
+  st_submitted:"Hi Cryptoverse, we've submitted our application and the regulator sent us questions.",
+  st_licensed:"Hi Cryptoverse, we're already licensed and need ongoing compliance support.",
+  st_second:"Hi Cryptoverse, I'd like a second opinion on a licence application another firm prepared.",
+  st_stuck:"Hi Cryptoverse, we have an ATI or questions from VARA. Can you tell us what's needed next?",
+  cost_sheet:"Hi Cryptoverse, please send me the 2026 VARA cost sheet for my activity.",
   q_licence:"Hi Cryptoverse, which licence does my crypto business actually need?",
   q_cost:"Hi Cryptoverse, what would the licence cost us in total?",
   q_time:"Hi Cryptoverse, how long would it take until we can launch?",
@@ -938,13 +1052,14 @@ a.win:hover b{text-decoration:underline}
   final:"Hi Cryptoverse, I'd like to know my licence route and costs."
  };
  var HERO={
-  vara:{pill:"VARA licensing · Dubai, UAE",title:"Get your <span>VARA licence</span> in Dubai",lead:"VARA fees start at AED 40,000 per activity. We plan your activities, write your application and handle VARA until you're licensed.",svc:"vara"},
+  vara:{pill:"VARA licensing · Dubai, UAE",title:"VARA licensing <span>legal support</span> in Dubai",lead:"We assess your VARA activities, prepare the application pack and answer the regulator's questions. The right route depends on your business model.",svc:"vara",cta:"Ask about a VARA application"},
+  stage2:{pill:"VARA Stage 2 · Dubai, UAE",title:"Preparing your <span>VARA Stage 2</span> application?",lead:"Support with the full licence application after Approval to Incorporate: documents, feedback and the regulator's questions, subject to our assessment.",svc:"st_ati",cta:"Ask about Stage 2 support"},
   setup:{pill:"Crypto company setup · Dubai, UAE",title:"Set up your <span>crypto company</span> in Dubai",lead:"The right free zone, entity and licence, set up in the right order, with licensing and bank applications handled for you.",svc:"setup"},
   adgm:{pill:"VARA · CMA · DFSA · FSRA · CBUAE",title:"Which <span>UAE crypto licence</span> fits your business?",lead:"Five regulators, very different costs and rules. Our Dubai crypto lawyers compare them for your model and handle the whole application.",svc:"compare"},
   lawyer:{pill:"Crypto lawyers · Dubai, UAE",title:"<span>Crypto lawyers</span> in Dubai",lead:"Licensing, compliance and regulatory filings for crypto businesses, from our office in Dubai Media City. Tell us what you're building on WhatsApp.",svc:"general"},
   token:{pill:"Token launch and RWA · UAE",title:"Token launch and <span>RWA tokenisation</span> in the UAE",lead:"Structuring and licensing for token issuance and real-world-asset tokenisation in the UAE.",svc:"token"},
   cbuae:{pill:"Stablecoins and payment tokens · UAE",title:"Licensing for <span>stablecoins and payment tokens</span>",lead:"CBUAE licensing for payment token services and stablecoin businesses under the new Central Bank law.",svc:"cbuae"},
-  cost:{pill:"UAE crypto licence costs · 2026",title:"See your <span>licence costs</span> before you commit",lead:"VARA fees run from AED 40,000 to AED 100,000 per activity, and capital depends on what you do. Message us for your exact costs and timeline.",svc:"vara_costs"}
+  cost:{pill:"UAE crypto licence costs · 2026",title:"VARA licence <span>fees, capital and legal costs</span>",lead:"VARA fees run from AED 40,000 to AED 100,000 per activity, and capital depends on what you do. Message us for your exact costs and timeline.",svc:"vara_costs"}
  };
  var qs=new URLSearchParams(location.search);
  var variant=(qs.get("s")||"").toLowerCase();
@@ -956,6 +1071,7 @@ a.win:hover b{text-decoration:underline}
   document.getElementById("h-pill").textContent=v.pill;
   document.getElementById("h-title").innerHTML=v.title;
   document.getElementById("h-lead").textContent=v.lead;
+  try{document.title=v.title.replace(/<[^>]+>/g,"")+" | Cryptoverse Legal"}catch(e){}
   document.getElementById("h-cta").setAttribute("data-svc",v.svc);
   if(v.cta) document.getElementById("h-cta-t").textContent=v.cta;
  }
@@ -1026,5 +1142,6 @@ a.win:hover b{text-decoration:underline}
  } else { document.querySelectorAll(".rv").forEach(function(el){el.classList.add("in")}); st.classList.add("show"); }
 })();
 </script>
+<script>(function(){var g=document.querySelector(".glance");if(!g)return;g.addEventListener("click",function(e){if(e.target.closest("a,button,summary"))return;var b=g.querySelector("[data-wa]");if(b)b.click();});})();</script>
 </body>
 </html>
