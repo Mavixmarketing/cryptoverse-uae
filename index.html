@@ -726,6 +726,20 @@ a.win:hover b{text-decoration:underline}
  .glance .src{display:none}
  .glance dd{font-size:1.18rem}
 }
+/* 14 Dec layout: centred sections + auto-scrolling reviews */
+#stall .wrap>.lbl,#stage .wrap>.lbl,#costs .wrap>.lbl{display:flex;justify-content:center;width:100%}
+#stall h2.big,#stage h2.big,#costs h2.big{text-align:center}
+#stall .sub,#stage .sub,#costs .sub{text-align:center;margin-left:auto;margin-right:auto}
+.stall div{text-align:center}
+#stage .qa,#questions .qa{justify-content:center;text-align:center}
+#stage .qa svg,#questions .qa svg{order:-1}
+#costs .costnote{text-align:center;max-width:72ch;margin-left:auto;margin-right:auto}
+#costs .cost-cta{margin-top:20px;display:flex;justify-content:center}
+#proof .tst{display:flex;grid-template-columns:none;overflow-x:auto;overflow-y:hidden;scroll-snap-type:none;gap:18px;margin:14px -20px 0;padding:24px 20px 14px;scrollbar-width:none;align-items:stretch;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 28px,#000 calc(100% - 28px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 28px,#000 calc(100% - 28px),transparent 100%)}
+#proof .tst::-webkit-scrollbar{display:none}
+#proof .tq{flex:0 0 min(84vw,380px);scroll-snap-align:none}
+#proof .tst-hint{display:none}
+@media(min-width:768px){#proof .tst{margin-left:-32px;margin-right:-32px;padding-left:32px;padding-right:32px}}
 </style>
 </head>
 <body>
@@ -933,7 +947,7 @@ a.win:hover b{text-decoration:underline}
     <tr><th>Transfer and settlement</th><td>AED 40,000</td><td>AED 80,000</td><td>AED 500,000</td></tr>
    </tbody></table></div>
   <p class="costnote">Paid-up capital is money your company holds, not a fee, and VARA can ask for more (15 to 25% of yearly running costs) if that is higher. Each extra activity adds half of the lower application fee. Not included above: company setup, office, staff, insurance and our legal fees. Updated December 2026 · Source: VARA Rulebook</p>
-  <div style="margin-top:20px"><a class="btn btn-gold" href="#" data-wa data-svc="cost_sheet" data-loc="costs"><svg><use href="#wa"/></svg>Send me the 2026 VARA cost sheet for my activity</a></div>
+  <div class="cost-cta"><a class="btn btn-gold" href="#" data-wa data-svc="cost_sheet" data-loc="costs"><svg><use href="#wa"/></svg>Send me the 2026 VARA cost sheet for my activity</a></div>
  </div>
 </section>
 
@@ -1143,5 +1157,24 @@ a.win:hover b{text-decoration:underline}
 })();
 </script>
 <script>(function(){var g=document.querySelector(".glance");if(!g)return;g.addEventListener("click",function(e){if(e.target.closest("a,button,summary"))return;var b=g.querySelector("[data-wa]");if(b)b.click();});})();</script>
+<script>/* 14 Dec: reviews scroll on their own; pause on hover, touch or focus; still swipeable */
+(function(){var t=document.querySelector("#proof .tst");if(!t)return;
+if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+var items=[].slice.call(t.children),n=items.length;if(n<2)return;
+items.forEach(function(el){var c=el.cloneNode(true);c.setAttribute("aria-hidden","true");c.removeAttribute("role");c.classList.add("tq-clone");t.appendChild(c);});
+function L(){return t.children[n].offsetLeft-t.children[0].offsetLeft;}
+var pos=0,last=0,paused=false,seen=false,rt,speed=0.035;
+function step(ts){var dt=last?Math.min(ts-last,250):0;last=ts;
+if(!paused&&seen){pos+=speed*dt;var w=L();if(w>0&&pos>=w)pos-=w;t.scrollLeft=pos;}
+requestAnimationFrame(step);}
+function pause(){paused=true;clearTimeout(rt);}
+function resume(d){clearTimeout(rt);rt=setTimeout(function(){var w=L();pos=t.scrollLeft;if(w>0&&pos>=w){pos-=w;t.scrollLeft=pos;}paused=false;},d);}
+t.addEventListener("mouseenter",pause);t.addEventListener("mouseleave",function(){resume(300);});
+t.addEventListener("touchstart",pause,{passive:true});t.addEventListener("touchend",function(){resume(2500);},{passive:true});
+t.addEventListener("focusin",pause);t.addEventListener("focusout",function(){resume(800);});
+t.addEventListener("wheel",function(){pause();resume(2500);},{passive:true});
+t.addEventListener("scroll",function(){if(!paused)return;var w=L();if(w>0&&t.scrollLeft>=w)t.scrollLeft-=w;},{passive:true});
+if("IntersectionObserver" in window){new IntersectionObserver(function(e){seen=e[0].isIntersecting;}).observe(t);}else{seen=true;}
+requestAnimationFrame(step);})();</script>
 </body>
 </html>
