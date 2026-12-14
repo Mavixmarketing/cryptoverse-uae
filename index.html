@@ -735,11 +735,20 @@ a.win:hover b{text-decoration:underline}
 #stage .qa svg,#questions .qa svg{order:-1}
 #costs .costnote{text-align:center;max-width:72ch;margin-left:auto;margin-right:auto}
 #costs .cost-cta{margin-top:20px;display:flex;justify-content:center}
-#proof .tst{display:flex;grid-template-columns:none;overflow-x:auto;overflow-y:hidden;scroll-snap-type:none;gap:18px;margin:14px -20px 0;padding:24px 20px 14px;scrollbar-width:none;align-items:stretch;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 28px,#000 calc(100% - 28px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 28px,#000 calc(100% - 28px),transparent 100%)}
+#proof{overflow:hidden}
+#proof .tst{display:flex;grid-template-columns:none;overflow-x:auto;overflow-y:hidden;scroll-snap-type:none;gap:22px;width:100%;margin:40px 0 0;padding:26px 24px 22px;scrollbar-width:none;align-items:stretch;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)}
 #proof .tst::-webkit-scrollbar{display:none}
-#proof .tq{flex:0 0 min(84vw,380px);scroll-snap-align:none}
+#proof .tq{flex:0 0 clamp(280px,82vw,400px);scroll-snap-align:none;padding:30px 28px 22px}
+#proof .tq .tq-h{font-size:1.1rem}
 #proof .tst-hint{display:none}
-@media(min-width:768px){#proof .tst{margin-left:-32px;margin-right:-32px;padding-left:32px;padding-right:32px}}
+#proof .tst{background:linear-gradient(180deg,transparent 0,rgba(242,169,0,.07) 22%,rgba(242,169,0,.07) 78%,transparent 100%)}
+#proof .tq{background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.02),0 18px 40px -26px rgba(20,12,0,.38)}
+#proof .tq figcaption{gap:9px}
+@media(min-width:1440px){#proof .tq{flex-basis:430px}}
+@media(max-width:759px){#proof .tst{-webkit-mask-image:none;mask-image:none;padding:26px 20px 18px;gap:14px}}
+/* 14 Dec: each question button on one line from tablet up */
+@media(min-width:768px){#questions .qgrid{grid-template-columns:1fr;max-width:560px;margin-left:auto;margin-right:auto}#questions .qa span{white-space:nowrap}}
+@media(min-width:1024px){#questions .qgrid{grid-template-columns:repeat(2,1fr);max-width:1000px}}
 </style>
 </head>
 <body>
@@ -848,7 +857,8 @@ a.win:hover b{text-decoration:underline}
   <h2 class="big">What clients say</h2>
   <p class="sub">Client names are withheld with their permission.</p>
   <div class="rate-row"><div class="rate-big"><b>5.0</b><div><span class="stars">★★★★★</span><small>on Google</small></div></div><div class="rate-chips"><a href="#routes">VARA</a><a href="#routes">ADGM · FSRA</a><a href="#routes">DIFC · DFSA</a><a href="#routes">CBUAE</a></div><p>Real licences our clients hold, across four UAE regulators</p></div>
-  <div class="tst rv" role="list">
+ </div>
+ <div class="tst rv" role="list" aria-label="Client reviews">
    <figure class="tq" role="listitem"><span class="tq-mark" aria-hidden="true">&ldquo;</span><blockquote><p class="tq-h">&ldquo;They understood how our exchange and custody operations fit together.&rdquo;</p><p>&ldquo;Running an exchange with in-house custody meant we had to explain what happens to client assets from the moment a trade is placed through settlement and withdrawal. CRYPTOVERSE helped us put that into a clear application and supported us through to securing our VARA Exchange Services licence with in-house custody.&rdquo;</p></blockquote><figcaption><span class="tq-who">Anonymous client</span><span class="tq-tag"><i class="tq-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i>VARA Exchange Services with in-house custody</span></figcaption></figure>
    <figure class="tq" role="listitem"><span class="tq-mark" aria-hidden="true">&ldquo;</span><blockquote><p class="tq-h">&ldquo;They helped us get the custody arrangement right before we filed.&rdquo;</p><p>&ldquo;We knew who we wanted as our custodian. What we needed was clarity on what the custodian would handle and what would still sit with us as the broker-dealer. CRYPTOVERSE helped us work through that distinction and secure our VARA Broker-Dealer Services licence with an outsourced custody model.&rdquo;</p></blockquote><figcaption><span class="tq-who">Anonymous client</span><span class="tq-tag"><i class="tq-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i>VARA Broker-Dealer Services with outsourced custody</span></figcaption></figure>
    <figure class="tq" role="listitem"><span class="tq-mark" aria-hidden="true">&ldquo;</span><blockquote><p class="tq-h">&ldquo;They made four regulated activities make sense in one application.&rdquo;</p><p>&ldquo;Our model covered Broker-Dealer Services, VA Management and Investment Services, Transfer and Settlement Services, and Lending and Borrowing Services. CRYPTOVERSE helped us explain how the four activities worked together on one platform and supported us through to securing VARA approval for all four.&rdquo;</p></blockquote><figcaption><span class="tq-who">Anonymous client</span><span class="tq-tag"><i class="tq-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i>VARA authorisation across four virtual asset activities</span></figcaption></figure>
@@ -859,8 +869,6 @@ a.win:hover b{text-decoration:underline}
    <figure class="tq" role="listitem"><span class="tq-mark" aria-hidden="true">&ldquo;</span><blockquote><p class="tq-h">&ldquo;They understood what it takes to build a custody business.&rdquo;</p><p>&ldquo;CRYPTOVERSE helped us explain the controls that mattered most to our business, from who could authorise a withdrawal to how we would protect client assets if something went wrong. They guided us through the application process, and we secured our standalone VARA Custody Services licence.&rdquo;</p></blockquote><figcaption><span class="tq-who">Anonymous client</span><span class="tq-tag"><i class="tq-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i>VARA Custody Services</span></figcaption></figure>
    <figure class="tq" role="listitem"><span class="tq-mark" aria-hidden="true">&ldquo;</span><blockquote><p class="tq-h">&ldquo;They helped us make three moving parts work together.&rdquo;</p><p>&ldquo;We were applying for both Exchange and Broker-Dealer Services while working with an external custodian. CRYPTOVERSE helped us show how orders would be executed, how assets would settle, and where responsibility passed to the custodian. We secured VARA authorisation for both activities with our outsourced custody model.&rdquo;</p></blockquote><figcaption><span class="tq-who">Anonymous client</span><span class="tq-tag"><i class="tq-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i>VARA Exchange and Broker-Dealer Services with outsourced custody</span></figcaption></figure>
   </div>
-  <p class="tst-hint">Swipe for more &rarr;</p>
- </div>
 </section>
 
 <section style="padding-top:0">
