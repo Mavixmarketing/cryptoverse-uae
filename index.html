@@ -1246,7 +1246,7 @@ h1,h2,h3,.big{letter-spacing:-.015em}
  <p>This page gives general information, not legal advice. Regulator names are used for information only and do not imply endorsement. Cryptoverse Legal does not offer investment, trading or fund-recovery services. Dubai skyline photography: Unsplash.</p>
 </div></footer>
 
-<a class="fab" href="#" data-wa data-svc="general" data-loc="fab" aria-label="Chat on WhatsApp"><svg><use href="#wa"/></svg></a>
+<a class="fab away" href="#" data-wa data-svc="general" data-loc="fab" aria-label="Chat on WhatsApp"><svg><use href="#wa"/></svg></a>
 <div class="sticky" id="sticky">
  <a class="btn btn-wa" href="#" data-wa data-svc="general" data-loc="sticky"><svg><use href="#wa"/></svg>Chat on WhatsApp</a>
  <a class="btn btn-line" href="tel:+971522352234" data-track="phone" data-loc="sticky" aria-label="Call"><svg><use href="#ph"/></svg></a>
@@ -1402,10 +1402,13 @@ requestAnimationFrame(step);})();</script>
 <script>/* 15 Dec: label each fee cell with its column name (used by the phone layout) */
 (function(){var t=document.querySelector("table.cmp");if(!t)return;var h=[].map.call(t.querySelectorAll("thead th"),function(x){return x.textContent.trim()});[].forEach.call(t.querySelectorAll("tbody tr"),function(r){[].forEach.call(r.querySelectorAll("td"),function(td,i){td.setAttribute("data-l",h[i+1]||"")})});})();
 </script>
-<script>/* 15 Dec: hide the floating WhatsApp button while another WhatsApp button is on screen */
-(function(){var f=document.querySelector(".fab");if(!f||!("IntersectionObserver" in window))return;
-var on=new Set();var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting)on.add(x.target);else on.delete(x.target);});f.classList.toggle("away",on.size>0);},{threshold:0.6});
-[].slice.call(document.querySelectorAll("a[data-wa].btn,a[data-wa].qa,a[data-wa].go,a[data-wa].rt-go")).forEach(function(b){if(!b.closest(".sticky"))io.observe(b);});})();
+<script>/* Floating WhatsApp button: hidden while the hero is on screen (16 Dec) or while another WhatsApp button is mostly on screen (15 Dec). */
+(function(){var f=document.querySelector(".fab");if(!f)return;var hero=document.getElementById("top");
+var bs=[].slice.call(document.querySelectorAll("a[data-wa].btn,a[data-wa].qa,a[data-wa].go,a[data-wa].rt-go")).filter(function(b){return !b.closest(".sticky");});
+var t=0;function chk(){t=0;var vh=window.innerHeight,hide=false;if(hero&&hero.getBoundingClientRect().bottom>0)hide=true;
+for(var i=0;!hide&&i<bs.length;i++){var r=bs[i].getBoundingClientRect();if(r.height>0){var v=Math.min(r.bottom,vh)-Math.max(r.top,0);if(v>=r.height*0.6)hide=true;}}
+f.classList.toggle("away",hide);}
+function q(){if(!t)t=requestAnimationFrame(chk);}window.addEventListener("scroll",q,{passive:true});window.addEventListener("resize",q);chk();})();
 </script>
 <script>/* 15 Dec: topic icons on question and stage buttons, regulator logos on route rows (tracking attributes untouched) */
 (function(){
