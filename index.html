@@ -759,6 +759,74 @@ a.win:hover b{text-decoration:underline}
 .stuck p{margin-left:auto;margin-right:auto}
 .stuck>.btn{align-self:center;max-width:100%}
 }
+/* 15 Dec phone clean-up (Farhan: "too cluttered over phone"): fewer boxes, lists with dividers, links instead of big buttons, more air. Phones only; no wording changed. */
+@media(max-width:699px){
+section{padding:76px 0}
+h2.big{font-size:1.72rem;line-height:1.16;letter-spacing:-.01em}
+p.sub{font-size:1rem;line-height:1.65;color:#5C5C66}
+/* hero quick answers: plain list, no boxes */
+.qans{margin-top:34px;gap:0}
+.qans .qa2{background:none;border:0;border-top:1px solid rgba(255,255,255,.12);border-radius:0;padding:18px 0}
+.qans .qa2:last-child{border-bottom:1px solid rgba(255,255,255,.12)}
+/* regulator logos: one white strip */
+.regs{margin-top:40px}
+.regs-row{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 0;background:#fff;border-radius:18px;padding:12px 8px}
+.regs-row li,.regs-row li.r-vara{flex:0 0 33.33%;height:44px;padding:0 6px;background:none;border:0;box-shadow:none;border-radius:0}
+.regs-row img,.regs-row li.r-dfsa img{height:24px;max-width:100%;object-fit:contain}
+/* stats: numbers only, 2 x 2 */
+.statcard .st:last-child,.statcard .sti{display:none}
+.statcard{grid-template-columns:1fr 1fr}
+.statcard .st{padding:18px 16px;border-bottom:1px solid var(--line);border-right:0}
+.statcard .st:nth-child(odd){border-right:1px solid var(--line)}
+.statcard .st:nth-child(3),.statcard .st:nth-child(4){border-bottom:0}
+/* questions and stages: one list with dividers */
+#questions .qgrid,#stage .stagegrid{display:block;margin-top:30px;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+#questions .qa,#stage .qa{justify-content:space-between;text-align:left;gap:14px;margin:0;padding:17px 18px;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;background:transparent;transform:none}
+#questions .qa:last-child,#stage .qa:last-child{border-bottom:0}
+#questions .qa svg,#stage .qa svg{order:2;flex:none;width:20px;height:20px}
+#stage .qa small{display:block;margin-top:3px}
+#questions .qa[data-svc="q_time"],#questions .qa[data-svc="q_token"]{display:none}
+/* services: simple rows, link instead of a big button */
+#services .svc-grid{gap:0;margin-top:26px}
+#services .svc{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:26px 2px;box-shadow:none;transform:none}
+#services .svc .ico,#services .svc:not(.feat) .tag{display:none}
+#services .svc h3{margin:0 0 8px}
+#services .svc p{margin:0 0 14px}
+#services .svc .go{display:inline-flex;justify-content:flex-start;align-self:flex-start;padding:0;border:0;border-radius:0;background:none;color:#0B7A37;font-weight:700}
+#services .svc.feat{background:var(--black);border:0;border-radius:20px;padding:26px 22px;margin-bottom:10px}
+#services .svc.feat .go{background:var(--wa);color:#04210F;padding:12px 18px;border-radius:12px;align-self:stretch;justify-content:center}
+/* regulator routes: rows, no boxes */
+#routes .rt{border:0;background:none;box-shadow:none;margin-top:26px}
+#routes .rt-row,#routes .rt-row.hl{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;padding:22px 2px;gap:6px}
+#routes .rt-row.hl{box-shadow:inset 3px 0 0 var(--gold);padding-left:16px}
+#routes .rt-do,#routes .rt-c::before{display:none}
+#routes .rt-go{justify-content:flex-start;height:auto;padding:6px 0 0;background:none;color:#0B7A37;width:auto}
+#routes .rt-go svg{width:18px;height:18px}
+/* why us: plain list */
+.why{gap:0;margin-top:26px}
+.why div{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:20px 0;box-shadow:none;transform:none}
+.why div:last-child{border-bottom:0}
+.why .ico{width:34px;height:34px;margin-bottom:10px}
+/* common reasons: one list */
+#stall .stall{display:block;margin-top:30px;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+#stall .stall div{text-align:left;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:20px}
+#stall .stall div:last-child{border-bottom:0}
+#stall .stall b{display:block;margin-bottom:6px}
+/* fee table: one row per activity, labels above the numbers, no sideways scroll */
+#costs .cmp-wrap{overflow:visible;margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:18px}
+#costs table.cmp,#costs table.cmp tbody{display:block;width:100%;min-width:0!important;border:0}
+#costs table.cmp thead{display:none}
+#costs table.cmp tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;padding:16px 18px;border-bottom:1px solid var(--line);background:none}
+#costs table.cmp tr:last-child{border-bottom:0}
+#costs table.cmp th{grid-column:1/-1;width:auto!important;min-width:0!important;max-width:none!important;padding:0 0 6px;border:0;background:none;text-align:left;position:static}
+#costs table.cmp td{padding:0;border:0;background:none;font-weight:600;font-size:.92rem;white-space:nowrap}
+#costs table.cmp td:nth-of-type(3){grid-column:1/-1;white-space:normal;margin-top:8px}
+#costs table.cmp td::before{content:attr(data-l);display:block;font-size:.68rem;font-weight:500;text-transform:uppercase;letter-spacing:.04em;color:#77777F;margin-bottom:3px;white-space:normal}
+/* why us: centre the heading like the other sections */
+section:has(.why) .lbl{display:flex;justify-content:center}
+section:has(.why) h2.big,section:has(.why) p.sub{text-align:center}
+.statcard .st{align-items:flex-start}
+}
 </style>
 </head>
 <body>
@@ -1196,10 +1264,13 @@ t.addEventListener("wheel",function(){pause();resume(2500);},{passive:true});
 t.addEventListener("scroll",function(){if(!paused)return;var w=L();if(w>0&&t.scrollLeft>=w)t.scrollLeft-=w;},{passive:true});
 if("IntersectionObserver" in window){new IntersectionObserver(function(e){seen=e[0].isIntersecting;}).observe(t);}else{seen=true;}
 requestAnimationFrame(step);})();</script>
+<script>/* 15 Dec: label each fee cell with its column name (used by the phone layout) */
+(function(){var t=document.querySelector("table.cmp");if(!t)return;var h=[].map.call(t.querySelectorAll("thead th"),function(x){return x.textContent.trim()});[].forEach.call(t.querySelectorAll("tbody tr"),function(r){[].forEach.call(r.querySelectorAll("td"),function(td,i){td.setAttribute("data-l",h[i+1]||"")})});})();
+</script>
 <script>/* 15 Dec: hide the floating WhatsApp button while another WhatsApp button is on screen */
 (function(){var f=document.querySelector(".fab");if(!f||!("IntersectionObserver" in window))return;
 var on=new Set();var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting)on.add(x.target);else on.delete(x.target);});f.classList.toggle("away",on.size>0);},{threshold:0.6});
-[].slice.call(document.querySelectorAll("a[data-wa].btn")).forEach(function(b){if(!b.closest(".sticky"))io.observe(b);});})();
+[].slice.call(document.querySelectorAll("a[data-wa].btn,a[data-wa].qa,a[data-wa].go,a[data-wa].rt-go")).forEach(function(b){if(!b.closest(".sticky"))io.observe(b);});})();
 </script>
 </body>
 </html>
