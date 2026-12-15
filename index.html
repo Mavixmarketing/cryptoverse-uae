@@ -948,6 +948,7 @@ h1,h2,h3,.big{letter-spacing:-.015em}
 .regs-row.mq li{flex:0 0 auto!important;width:auto!important;height:56px!important;padding:0 22px!important;background:#fff!important;border-radius:14px!important}
 .regs-row.mq img{height:30px!important;max-width:none!important}
 .regs:hover .regs-row.mq{animation-play-state:paused}
+.regs-row.mq{gap:0!important}.regs-row.mq li{margin-right:14px!important}
 .steps::after{content:"";position:absolute;background:#F2A900;box-shadow:0 0 14px rgba(242,169,0,.7);transition:transform .15s linear;pointer-events:none}
 @media(min-width:900px){.steps::after{left:10%;right:10%;top:34px;height:2px;transform-origin:left;transform:scaleX(var(--p,0))}}
 @media(max-width:899px){.steps::after{left:27px;top:20px;bottom:20px;width:2px;transform-origin:top;transform:scaleY(var(--p,0))}}
@@ -988,9 +989,6 @@ h1,h2,h3,.big{letter-spacing:-.015em}
    <span class="pill"><i class="flag" aria-hidden="true"></i><span id="h-pill">VARA · CMA · DFSA · FSRA · CBUAE<span class="pl-x"> licensing</span></span></span>
    <h1 id="h-title">Get your <span>crypto licence</span> in the UAE</h1>
    <p class="lead" id="h-lead">Exchanges, broker-dealers, custodians and token issuers: we identify the right UAE regulator, prepare your application pack and answer the regulator's questions throughout the licensing process.</p>
-   <div class="cta-row">
-    <a class="btn btn-wa btn-xl" href="#" data-wa data-svc="hero" data-loc="hero" id="h-cta"><svg><use href="#wa"/></svg><span id="h-cta-t">Chat with a crypto lawyer</span></a>
-   </div>
    <p class="who" id="h-who" hidden>We're a Legal and Regulatory Advisory Firm, not VARA.</p>
    <p class="trustline">Confidential</p>
    <p class="trust"><a class="tr-n" href="https://www.google.com/maps/search/?api=1&amp;query=Cryptoverse%20Legal%20Consultancy" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"><span class="stars" aria-label="5 out of 5">★★★★★</span> 5.0 on Google</a> <span class="dot">·</span> <span class="tr-n">10+ licences secured</span> <span class="dot d2">·</span> <span class="tr-n tr-x">Free 30&#8209;minute discovery call</span></p>
@@ -1246,7 +1244,7 @@ h1,h2,h3,.big{letter-spacing:-.015em}
  <p>This page gives general information, not legal advice. Regulator names are used for information only and do not imply endorsement. Cryptoverse Legal does not offer investment, trading or fund-recovery services. Dubai skyline photography: Unsplash.</p>
 </div></footer>
 
-<a class="fab away" href="#" data-wa data-svc="general" data-loc="fab" aria-label="Chat on WhatsApp"><svg><use href="#wa"/></svg></a>
+<a class="fab" href="#" data-wa data-svc="general" data-loc="fab" aria-label="Chat on WhatsApp"><svg><use href="#wa"/></svg></a>
 <div class="sticky" id="sticky">
  <a class="btn btn-wa" href="#" data-wa data-svc="general" data-loc="sticky"><svg><use href="#wa"/></svg>Chat on WhatsApp</a>
  <a class="btn btn-line" href="tel:+971522352234" data-track="phone" data-loc="sticky" aria-label="Call"><svg><use href="#ph"/></svg></a>
@@ -1308,8 +1306,7 @@ h1,h2,h3,.big{letter-spacing:-.015em}
   document.getElementById("h-title").innerHTML=v.title;
   document.getElementById("h-lead").textContent=v.lead;
   try{document.title=v.title.replace(/<[^>]+>/g,"")+" | Cryptoverse Legal"}catch(e){}
-  document.getElementById("h-cta").setAttribute("data-svc",v.svc);
-  if(v.cta) document.getElementById("h-cta-t").textContent=v.cta;
+  var hc=document.getElementById("h-cta");if(hc){hc.setAttribute("data-svc",v.svc);if(v.cta)document.getElementById("h-cta-t").textContent=v.cta;}
  }
  if(["vara","stage2","cost"].indexOf(variant)>-1){var hw=document.getElementById("h-who");if(hw)hw.hidden=false;}
  push({event:"lp_view",page_variant:variant||"default",traffic_type:TT});
@@ -1402,10 +1399,10 @@ requestAnimationFrame(step);})();</script>
 <script>/* 15 Dec: label each fee cell with its column name (used by the phone layout) */
 (function(){var t=document.querySelector("table.cmp");if(!t)return;var h=[].map.call(t.querySelectorAll("thead th"),function(x){return x.textContent.trim()});[].forEach.call(t.querySelectorAll("tbody tr"),function(r){[].forEach.call(r.querySelectorAll("td"),function(td,i){td.setAttribute("data-l",h[i+1]||"")})});})();
 </script>
-<script>/* Floating WhatsApp button: hidden while the hero is on screen (16 Dec) or while another WhatsApp button is mostly on screen (15 Dec). */
+<script>/* Floating WhatsApp button: hidden while another WhatsApp button is mostly on screen (15 Dec). Hero button removed 16 Dec (Farhan), so no hero rule. */
 (function(){var f=document.querySelector(".fab");if(!f)return;var hero=document.getElementById("top");
 var bs=[].slice.call(document.querySelectorAll("a[data-wa].btn,a[data-wa].qa,a[data-wa].go,a[data-wa].rt-go")).filter(function(b){return !b.closest(".sticky");});
-var t=0;function chk(){t=0;var vh=window.innerHeight,hide=false;if(hero&&hero.getBoundingClientRect().bottom>0)hide=true;
+var t=0;function chk(){t=0;var vh=window.innerHeight,hide=false;
 for(var i=0;!hide&&i<bs.length;i++){var r=bs[i].getBoundingClientRect();if(r.height>0){var v=Math.min(r.bottom,vh)-Math.max(r.top,0);if(v>=r.height*0.6)hide=true;}}
 f.classList.toggle("away",hide);}
 function q(){if(!t)t=requestAnimationFrame(chk);}window.addEventListener("scroll",q,{passive:true});window.addEventListener("resize",q);chk();})();
@@ -1434,7 +1431,11 @@ var L={'VARA':'vara','ADGM · FSRA':'fsra','DIFC · DFSA':'dfsa','CMA':'cma','CB
 (function(){
 var calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 var row=document.querySelector(".regs-row");
-if(row&&!calm){var vp=document.createElement("div");vp.className="regs-vp";row.parentNode.insertBefore(vp,row);vp.appendChild(row);[].slice.call(row.children).forEach(function(li){var c=li.cloneNode(true);c.setAttribute("aria-hidden","true");row.appendChild(c);});row.classList.add("mq");}
+if(row&&!calm){var vp=document.createElement("div");vp.className="regs-vp";row.parentNode.insertBefore(vp,row);vp.appendChild(row);var base=[].slice.call(row.children);row.classList.add("mq");
+/* 16 Dec: endless loop. Repeat the logos until one half is wider than the strip, then double it so the -50% jump is invisible. */
+var setW=row.scrollWidth||1,need=Math.max(vp.getBoundingClientRect().width,window.innerWidth),k=1;while(setW*k<need+setW&&k<12){base.forEach(function(li){var c=li.cloneNode(true);c.setAttribute("aria-hidden","true");row.appendChild(c);});k++;}
+[].slice.call(row.children).forEach(function(li){var c=li.cloneNode(true);c.setAttribute("aria-hidden","true");row.appendChild(c);});
+row.style.animationDuration=Math.round(setW*k/40)+"s";}
 if(calm||!("IntersectionObserver" in window))return;
 var sel="main section:not(.hero) .lbl,main section:not(.hero) h2.big,main section:not(.hero) p.sub,#questions .qa,#stage .qa,.svc,.rt-row,.why>div,#stall .stall>div,.stuck,.step,.faq details,.statcard,.qans .qa2,.cmp-wrap,#why-photo,section.final .wrap>*";
 var els=[].slice.call(document.querySelectorAll(sel)).filter(function(e){return !e.closest(".tst")});
