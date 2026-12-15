@@ -900,6 +900,34 @@ section.final .btn{margin-top:12px}
 #services .svc .ico{display:inline-grid!important;width:44px;height:44px;margin-bottom:16px}
 #services .svc.feat{background:linear-gradient(180deg,rgba(8,8,10,.35) 0%,rgba(8,8,10,.8) 40%,rgba(8,8,10,.96) 100%),url(assets/hero-dubai.webp) 50% 60%/cover no-repeat!important;padding-top:120px!important}
 }
+/* 15 Dec elements + desktop clean-up: topic icons, regulator logos, numbered reasons, brand diamond pattern */
+#questions .qa,#stage .qa{justify-content:flex-start!important;text-align:left!important;gap:16px!important}
+#questions .qa>svg,#stage .qa>svg{order:3!important;margin-left:auto;flex:none;width:20px;height:20px;opacity:.85}
+.qa .qi{order:-1;flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#FFF4D6,#FFE7A8);color:#8A5A00;box-shadow:inset 0 0 0 1px rgba(242,169,0,.25)}
+#questions .qa .qi svg,#stage .qa .qi svg{order:0;width:22px;height:22px;fill:none!important;color:#8A5A00!important;stroke:#8A5A00!important;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:1;margin:0}
+.rt-logo{display:block;height:36px;width:auto;max-width:120px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:0 0 12px}
+#stall .stall{counter-reset:st}
+#stall .stall>div{counter-increment:st}
+#stall .stall>div::before{content:counter(st,decimal-leading-zero);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:linear-gradient(145deg,#FFF4D6,#FFE7A8);color:#8A5A00;font-family:var(--h);font-weight:700;font-size:.85rem;margin:0 0 14px;box-shadow:inset 0 0 0 1px rgba(242,169,0,.3)}
+#stage,#stall{background-color:var(--paper);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 6 50 28 28 50 6 28Z' fill='none' stroke='%23C9940A' stroke-opacity='.12'/%3E%3C/svg%3E")}
+@media(min-width:700px){
+body main section:not(.hero){padding-top:112px!important;padding-bottom:112px!important}
+h2.big{margin-bottom:18px!important}
+#questions .qgrid,#stage .stagegrid{gap:16px!important;margin-top:44px!important}
+#questions .qa{border:0!important;background:#F7F6F2!important;border-radius:18px!important;padding:18px 22px!important;box-shadow:none!important;min-height:84px}
+#stage .qa{border:0!important;background:#fff!important;border-radius:18px!important;padding:18px 22px!important;box-shadow:0 10px 30px -18px rgba(21,21,26,.25)!important;min-height:92px}
+#questions .qa:hover,#stage .qa:hover{transform:translateY(-2px);box-shadow:0 16px 36px -18px rgba(21,21,26,.3)!important}
+.qans .qa2{background:none!important;border:0!important;border-top:2px solid rgba(242,169,0,.55)!important;border-radius:0!important;padding:18px 4px 0!important}
+#stall .stall{gap:18px!important;margin-top:44px!important}
+#stall .stall>div{text-align:left!important;border:0!important;background:#fff!important;border-radius:20px!important;padding:26px 26px 28px!important;box-shadow:0 10px 30px -18px rgba(21,21,26,.25)}
+#stall .stall b{display:block;margin-bottom:8px}
+.why div{border:0!important;background:#fff!important;box-shadow:0 10px 30px -18px rgba(21,21,26,.22)}
+#routes .rt-name{display:flex;flex-direction:column;align-items:flex-start}
+}
+@media(max-width:699px){
+.qa .qi{width:40px;height:40px;border-radius:12px}
+#questions .qgrid,#stage .stagegrid,#stall .stall{background:#fff}
+}
 </style>
 </head>
 <body>
@@ -1345,6 +1373,26 @@ requestAnimationFrame(step);})();</script>
 (function(){var f=document.querySelector(".fab");if(!f||!("IntersectionObserver" in window))return;
 var on=new Set();var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting)on.add(x.target);else on.delete(x.target);});f.classList.toggle("away",on.size>0);},{threshold:0.6});
 [].slice.call(document.querySelectorAll("a[data-wa].btn,a[data-wa].qa,a[data-wa].go,a[data-wa].rt-go")).forEach(function(b){if(!b.closest(".sticky"))io.observe(b);});})();
+</script>
+<script>/* 15 Dec: topic icons on question and stage buttons, regulator logos on route rows (tracking attributes untouched) */
+(function(){
+var P={shield:'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+coins:'<circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/>',
+clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+globe:'<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
+bank:'<path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M12 2 20 7H4z"/>',
+token:'<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M12 22V12"/><path d="m3.3 7 8.7 5 8.7-5"/>',
+compass:'<circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z"/>',
+target:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+filecheck:'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/>',
+send:'<path d="M14.54 21.69a.5.5 0 0 0 .94-.03l6.5-19a.5.5 0 0 0-.64-.63l-19 6.5a.5.5 0 0 0-.02.93l7.93 3.18a2 2 0 0 1 1.11 1.11z"/><path d="m21.85 2.15-10.94 10.94"/>',
+badge:'<path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/>',
+search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>'};
+var M={q_licence:'shield',q_cost:'coins',q_time:'clock',q_abroad:'globe',q_bank:'bank',q_token:'token',st_explore:'compass',st_model:'target',st_ati:'filecheck',st_submitted:'send',st_licensed:'badge',st_second:'search'};
+[].forEach.call(document.querySelectorAll('#questions .qa,#stage .qa'),function(a){var k=M[a.getAttribute('data-svc')];if(!k||a.querySelector('.qi'))return;var i=document.createElement('i');i.className='qi';i.setAttribute('aria-hidden','true');i.innerHTML='<svg viewBox="0 0 24 24">'+P[k]+'</svg>';a.insertBefore(i,a.firstChild);});
+var L={'VARA':'vara','ADGM · FSRA':'fsra','DIFC · DFSA':'dfsa','CMA':'cma','CBUAE':'cbuae'};
+[].forEach.call(document.querySelectorAll('#routes .rt-name'),function(n){var b=n.querySelector('b');if(!b||n.querySelector('.rt-logo'))return;var f=L[b.textContent.trim()];if(!f)return;var im=document.createElement('img');im.className='rt-logo';im.src='assets/reg/'+f+'.webp';im.alt='';im.loading='lazy';n.insertBefore(im,n.firstChild);});
+})();
 </script>
 </body>
 </html>
