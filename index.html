@@ -749,6 +749,15 @@ a.win:hover b{text-decoration:underline}
 /* 14 Dec: each question button on one line from tablet up */
 @media(min-width:768px){#questions .qgrid{grid-template-columns:1fr;max-width:560px;margin-left:auto;margin-right:auto}#questions .qa span{white-space:nowrap}}
 @media(min-width:1024px){#questions .qgrid{grid-template-columns:repeat(2,1fr);max-width:1000px}}
+/* 15 Dec phone fixes: step timing as a pill beside the text (the gold line was cutting through it), stuck box centred like the cards above, floating WhatsApp button steps aside when another WhatsApp button is on screen */
+.fab{transition:transform .2s var(--ease),opacity .2s}
+.fab.away{opacity:0;pointer-events:none;transform:scale(.85)}
+@media(max-width:899px){
+.step small{grid-column:2;justify-self:start;margin-top:10px;padding:4px 11px;border:1px solid rgba(242,169,0,.35);border-radius:999px;background:rgba(242,169,0,.08);line-height:1.35}
+.stuck{flex-direction:column;justify-content:center;text-align:center}
+.stuck p{margin-left:auto;margin-right:auto}
+.stuck>.btn{align-self:center;max-width:100%}
+}
 </style>
 </head>
 <body>
@@ -1184,5 +1193,10 @@ t.addEventListener("wheel",function(){pause();resume(2500);},{passive:true});
 t.addEventListener("scroll",function(){if(!paused)return;var w=L();if(w>0&&t.scrollLeft>=w)t.scrollLeft-=w;},{passive:true});
 if("IntersectionObserver" in window){new IntersectionObserver(function(e){seen=e[0].isIntersecting;}).observe(t);}else{seen=true;}
 requestAnimationFrame(step);})();</script>
+<script>/* 15 Dec: hide the floating WhatsApp button while another WhatsApp button is on screen */
+(function(){var f=document.querySelector(".fab");if(!f||!("IntersectionObserver" in window))return;
+var on=new Set();var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting)on.add(x.target);else on.delete(x.target);});f.classList.toggle("away",on.size>0);},{threshold:0.6});
+[].slice.call(document.querySelectorAll("a[data-wa].btn")).forEach(function(b){if(!b.closest(".sticky"))io.observe(b);});})();
+</script>
 </body>
 </html>
