@@ -571,7 +571,7 @@ section{padding:104px 0}
 .qs{padding:88px 0 40px}
 .qs .lbl,.qs .big{text-align:center;justify-content:center}
 .qs .sub{text-align:center;margin-left:auto;margin-right:auto}
-.hero h1 .rotw{white-space:nowrap;font-style:normal}.hero h1 .rot{display:inline-block;white-space:nowrap;transition:opacity .35s ease,transform .35s ease}.hero h1 .rot.out{opacity:0;transform:translateY(.22em)}
+.hero h1.rotating{max-width:none}.hero h1 .rotl{white-space:nowrap;font-style:normal}.hero h1 .rotw{white-space:nowrap;font-style:normal}.hero h1 .rot{display:inline-block;white-space:nowrap;transition:opacity .35s ease,transform .35s ease}.hero h1 .rot.out{opacity:0;transform:translateY(.22em)}
 /* hero fills the first screen, stats card inside it */
 @media(max-width:700px){.skyline{display:none}}
 .hero-grid>div:first-child>*,.hero-grid>.hero-side{animation:enter .8s cubic-bezier(.2,.7,.2,1) both}
@@ -1316,10 +1316,13 @@ h1,h2,h3,.big{letter-spacing:-.015em}
   /* default page only: rotate the service word in the headline (21 Dec) */
   (function(){
    var h=document.getElementById("h-title"); if(!h) return;
-   h.innerHTML='Your <i class="rotw"><span class="rot">crypto licence</span>,</i> handled'; var sp=h.querySelector(".rot");
+   h.innerHTML='<i class="rotl">Your <i class="rotw"><span class="rot">crypto licence</span>,</i></i><br>handled'; h.classList.add("rotating"); var sp=h.querySelector(".rot"), ln=h.querySelector(".rotl");
    var W=["crypto licence","VARA licence","ADGM licence","stablecoin licence","token launch","company setup","bank account"];
    h.setAttribute("aria-label","Your crypto licence, handled"); h.firstElementChild.setAttribute("aria-hidden","true");
-   function fit(){h.style.minHeight="";var m=0,cur=sp.textContent;W.forEach(function(w){sp.textContent=w;m=Math.max(m,h.offsetHeight);});sp.textContent=cur;h.style.minHeight=m+"px";}
+   function fit(){h.style.minHeight="";h.style.fontSize="";var cur=sp.textContent,fs=parseFloat(getComputedStyle(h).fontSize),max=h.clientWidth,wide=0;
+    W.forEach(function(w){sp.textContent=w;wide=Math.max(wide,ln.getBoundingClientRect().width);});
+    if(wide>max){fs=Math.max(22,Math.floor(fs*max/wide)-1);h.style.fontSize=fs+"px";}
+    var m=0;W.forEach(function(w){sp.textContent=w;m=Math.max(m,h.offsetHeight);});sp.textContent=cur;h.style.minHeight=m+"px";}
    fit(); var rt; window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(fit,150);});
    try{ if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return; }catch(e){}
    var i=0; setInterval(function(){ sp.classList.add("out"); setTimeout(function(){ i=(i+1)%W.length; sp.textContent=W[i]; sp.classList.remove("out"); },350); },2400);
