@@ -1280,7 +1280,7 @@ html[data-v="token"] #questions .qa[data-svc="q_bank"]{display:none!important}
  var $=function(i){return document.getElementById(i)},main=document.querySelector("main"),phone=matchMedia("(max-width:759px)").matches;
  var s=(new URLSearchParams(location.search).get("s")||"").toLowerCase(),h=location.hash.slice(1);
  document.documentElement.setAttribute("data-v",s);
- if(!$("questions")){ if(phone&&$("process")&&h!=="process")$("process").hidden=true; return; }
+ if(!$("stage"))return; /* service pages are built short, see src/build_service_pages.py */
  var A={questions:$("questions"),stage:$("stage"),services:$("services"),proof:$("proof"),why:$("why-photo").closest("section"),routes:$("routes"),costs:$("costs"),stall:$("stall"),process:$("process"),faq:$("faq"),fin:main.querySelector("section.final")};
  var P={"":["questions","proof","routes","faq"],cost:["costs","questions","proof","faq"],adgm:["routes","questions","proof","faq"],setup:["questions","services","proof","faq"],token:["services","questions","proof","faq"],cbuae:["services","questions","proof","faq"],stage2:["stall","proof","faq"]};
  var D={"":["questions","services","proof","faq","routes","costs"],cost:["costs","questions","services","proof","faq"],adgm:["routes","questions","services","proof","faq"],stage2:["stage","stall","proof","faq"]};
