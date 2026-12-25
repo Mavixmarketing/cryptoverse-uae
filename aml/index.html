@@ -968,6 +968,35 @@ h1,h2,h3,.big{letter-spacing:-.015em}
 .lbl::before{transition:width .8s cubic-bezier(.2,.7,.2,1)}
 .glance{box-shadow:0 30px 80px -30px rgba(242,169,0,.35),0 0 0 1px rgba(242,169,0,.18)}
 @media(prefers-reduced-motion:reduce){.fx{opacity:1!important;transform:none!important}.hero .hero-photo img,.hero h1 span,.regs-row.mq,.btn-wa::after,.btn-gold::after,#services .svc.feat .go::after{animation:none!important}.steps::after{display:none}}
+/* 25 Dec shorter page, from Clarity scroll depth and the press log (30 days): phones 54% reach 10% of the page, 28% reach 20%, under 9% reach the end; presses only from hero, cost card, questions, compare, services */
+[hidden]{display:none!important}
+a.st{color:inherit;text-decoration:none}
+@media(max-width:759px){
+body main section:not(.hero){padding-top:64px!important;padding-bottom:64px!important}
+.qans,.regs-wrap,#proof .rate-row{display:none!important}
+#questions .qa[data-svc="q_time"],#questions .qa[data-svc="q_token"]{display:none!important}
+html[data-v="token"] #questions .qa[data-svc="q_token"]{display:flex!important}
+html[data-v="token"] #questions .qa[data-svc="q_bank"]{display:none!important}
+#questions .qgrid,#stage .stagegrid,#stall .stall,#costs .cmp-wrap,.why,#routes .rt,#services .svc-grid{margin-top:28px!important}
+#questions .qa,#stage .qa{padding:16px 18px!important}
+#routes .rt-row,#routes .rt-row.hl{display:grid!important;grid-template-columns:104px 1fr!important;column-gap:16px!important;row-gap:4px!important;padding:18px 0!important;align-items:center!important}
+#routes .rt-row.hl{padding-left:14px!important}
+#routes .rt-name{grid-column:1!important;grid-row:1/3!important}
+#routes .rt-name .rt-logo{margin:0!important;max-width:104px!important}
+#routes .rt-name small,#routes .rt-name em{display:none!important}
+#routes .rt-name:has(.rt-logo) b{display:none!important}
+#routes .rt-c.rt-best{grid-column:2!important;grid-row:1!important;font-size:.92rem;line-height:1.4}
+#routes .rt-go{grid-column:2!important;grid-row:2!important}
+#costs table.cmp tbody tr:nth-child(n+5){display:none!important}
+#costs table.cmp tr{padding:18px 20px!important}
+#services .svc{padding:24px 2px!important}
+#services .svc.feat{padding-top:72px!important}
+.steps{gap:28px!important}
+.hero{padding-bottom:56px!important}
+.hero-side{margin-top:44px!important}
+.ph-x{display:none}
+#process .btn,#costs .cost-cta .btn{height:auto!important;padding-top:13px!important;padding-bottom:13px!important;line-height:1.3}
+}
 </style>
 <style>.sp-c{margin-top:32px;text-align:center}@media(min-width:900px){.svc-grid.sp4{grid-template-columns:repeat(2,1fr)}.steps.sp3{grid-template-columns:repeat(3,1fr)}}</style>
 </head>
@@ -1024,6 +1053,24 @@ h1,h2,h3,.big{letter-spacing:-.015em}
 
 
 </main>
+<script>/* 25 Dec: section order and length per page type and screen, set from scroll depth and presses. A link to a section (#process, #services, #proof, #routes, #faq) always shows it, right under the first screen. */
+(function(){
+ var $=function(i){return document.getElementById(i)},main=document.querySelector("main"),phone=matchMedia("(max-width:759px)").matches;
+ var s=(new URLSearchParams(location.search).get("s")||"").toLowerCase(),h=location.hash.slice(1);
+ document.documentElement.setAttribute("data-v",s);
+ if(!$("questions")){ if(phone&&$("process")&&h!=="process")$("process").hidden=true; return; }
+ var A={questions:$("questions"),stage:$("stage"),services:$("services"),proof:$("proof"),why:$("why-photo").closest("section"),routes:$("routes"),costs:$("costs"),stall:$("stall"),process:$("process"),faq:$("faq"),fin:main.querySelector("section.final")};
+ var P={"":["questions","proof","routes","faq"],cost:["costs","questions","proof","faq"],adgm:["routes","questions","proof","faq"],setup:["questions","services","proof","faq"],token:["services","questions","proof","faq"],cbuae:["services","questions","proof","faq"],stage2:["stall","proof","faq"]};
+ var D={"":["questions","services","proof","faq","routes","costs"],cost:["costs","questions","services","proof","faq"],adgm:["routes","questions","services","proof","faq"],stage2:["stage","stall","proof","faq"]};
+ var L=((phone?P:D)[s]||(phone?P:D)[""]).slice();
+ if(A[h]){L=L.filter(function(k){return k!==h});L.unshift(h);}
+ L.push("fin");
+ L.forEach(function(k){main.appendChild(A[k])});
+ Object.keys(A).forEach(function(k){if(L.indexOf(k)<0)A[k].hidden=true;});
+ var F={setup:["setup","bank","vara"],token:["token","adgm_difc"],cbuae:["cbuae","bank"]}[s];
+ if(phone&&F&&h!=="services")[].forEach.call(A.services.querySelectorAll(".svc"),function(c){var b=c.querySelector("[data-wa]");if(b&&F.indexOf(b.getAttribute("data-svc"))<0)c.hidden=true;else if(b&&b.getAttribute("data-svc")===F[0])c.parentNode.insertBefore(c,c.parentNode.firstChild);});
+ if(A[h])window.addEventListener("load",function(){A[h].scrollIntoView()});
+})();</script>
 
 <footer><div class="wrap">
  <p class="f-info">CRYPTOVERSE Legal Consultancy FZ LLE · One Business Centre, Level 38, Media One Tower, Dubai Media City, Dubai, UAE · Trade licence no. 18371/2022, Fujairah Creative City Media Free Zone · <a href="tel:+971522352234" data-track="phone" data-loc="office">+971 52 235 2234</a> · <a href="mailto:info@cryptoverselawyers.io">info@cryptoverselawyers.io</a></p>
@@ -1075,7 +1122,7 @@ h1,h2,h3,.big{letter-spacing:-.015em}
  };
  var HERO={
   aml:{pill:"AML and compliance · UAE",title:"Your <span>AML file</span>, ready for the regulator",lead:"Policies, KYC checks and training written for your crypto or payments business. You run the company. We prepare the file.",svc:"aml",cta:"Ask about AML support"},
-  vara:{pill:"VARA licensing · Dubai, UAE",title:"Your <span>VARA licence</span>, handled",lead:"You run your business. We prepare your VARA file and deal with the regulator for you. Clear costs, clear steps, no guesswork.",svc:"vara",cta:"Ask about a VARA application"},
+  vara:{pill:"VARA licensing · Dubai, UAE",title:"Your <span>VARA licence</span>, handled",lead:"You run your business. We prepare your VARA file and deal with the regulator for you. Clear costs, clear steps, no guesswork.",svc:"vara_costs",cta:"Get my exact costs"},
   stage2:{pill:"VARA Stage 2 · Dubai, UAE",title:"Your <span>Stage 2 file</span>, done right",lead:"You have your Approval to Incorporate. We prepare the full licence file and answer the regulator's questions for you, subject to our assessment.",svc:"st_ati",cta:"Ask about Stage 2 support"},
   setup:{pill:"Crypto company setup · Dubai, UAE",title:"Your <span>crypto company</span> in Dubai, set up right",lead:"The right free zone, licence and bank account, in the right order. You make the decisions. We handle the rest.",svc:"setup"},
   adgm:{pill:"VARA · CMA · DFSA · FSRA · CBUAE",title:"Find the <span>right UAE licence</span> for you",lead:"Five regulators, five sets of rules. Tell us what you're building and get a clear answer on one free call.",svc:"compare"},

@@ -968,6 +968,35 @@ h1,h2,h3,.big{letter-spacing:-.015em}
 .lbl::before{transition:width .8s cubic-bezier(.2,.7,.2,1)}
 .glance{box-shadow:0 30px 80px -30px rgba(242,169,0,.35),0 0 0 1px rgba(242,169,0,.18)}
 @media(prefers-reduced-motion:reduce){.fx{opacity:1!important;transform:none!important}.hero .hero-photo img,.hero h1 span,.regs-row.mq,.btn-wa::after,.btn-gold::after,#services .svc.feat .go::after{animation:none!important}.steps::after{display:none}}
+/* 25 Dec shorter page, from Clarity scroll depth and the press log (30 days): phones 54% reach 10% of the page, 28% reach 20%, under 9% reach the end; presses only from hero, cost card, questions, compare, services */
+[hidden]{display:none!important}
+a.st{color:inherit;text-decoration:none}
+@media(max-width:759px){
+body main section:not(.hero){padding-top:64px!important;padding-bottom:64px!important}
+.qans,.regs-wrap,#proof .rate-row{display:none!important}
+#questions .qa[data-svc="q_time"],#questions .qa[data-svc="q_token"]{display:none!important}
+html[data-v="token"] #questions .qa[data-svc="q_token"]{display:flex!important}
+html[data-v="token"] #questions .qa[data-svc="q_bank"]{display:none!important}
+#questions .qgrid,#stage .stagegrid,#stall .stall,#costs .cmp-wrap,.why,#routes .rt,#services .svc-grid{margin-top:28px!important}
+#questions .qa,#stage .qa{padding:16px 18px!important}
+#routes .rt-row,#routes .rt-row.hl{display:grid!important;grid-template-columns:104px 1fr!important;column-gap:16px!important;row-gap:4px!important;padding:18px 0!important;align-items:center!important}
+#routes .rt-row.hl{padding-left:14px!important}
+#routes .rt-name{grid-column:1!important;grid-row:1/3!important}
+#routes .rt-name .rt-logo{margin:0!important;max-width:104px!important}
+#routes .rt-name small,#routes .rt-name em{display:none!important}
+#routes .rt-name:has(.rt-logo) b{display:none!important}
+#routes .rt-c.rt-best{grid-column:2!important;grid-row:1!important;font-size:.92rem;line-height:1.4}
+#routes .rt-go{grid-column:2!important;grid-row:2!important}
+#costs table.cmp tbody tr:nth-child(n+5){display:none!important}
+#costs table.cmp tr{padding:18px 20px!important}
+#services .svc{padding:24px 2px!important}
+#services .svc.feat{padding-top:72px!important}
+.steps{gap:28px!important}
+.hero{padding-bottom:56px!important}
+.hero-side{margin-top:44px!important}
+.ph-x{display:none}
+#process .btn,#costs .cost-cta .btn{height:auto!important;padding-top:13px!important;padding-bottom:13px!important;line-height:1.3}
+}
 </style>
 </head>
 <body>
@@ -1021,7 +1050,7 @@ h1,h2,h3,.big{letter-spacing:-.015em}
 <div class="wrap qans" aria-label="Quick answers"><div class="qa2"><b>Can you help with a bank account?</b><p>Yes. We prepare your onboarding pack and introduce you to banks, EMIs and exchanges that work with licensed crypto firms.</p></div><div class="qa2"><b>How long does it take?</b><p>Most VARA licences take 6 to 12 months from first filing.</p></div><div class="qa2"><b>What will it cost in total?</b><p>VARA's fees and paid-up capital, plus company setup and our legal fee. Our fee is quoted in writing before we start.</p></div></div>
 <div class="wrap regs-wrap"><div class="regs" aria-label="Regulators we cover"><span class="regs-l">Regulators we cover</span><ul class="regs-row"><li class="r-vara"><img src="assets/reg/vara.webp" alt="VARA, Virtual Assets Regulatory Authority, Dubai" width="372" height="120" loading="lazy"></li><li class="r-cma"><img src="assets/reg/cma.webp" alt="CMA, Capital Market Authority, UAE" width="368" height="120" loading="lazy"></li><li class="r-dfsa"><img src="assets/reg/dfsa.webp" alt="DFSA, Dubai Financial Services Authority, DIFC" width="184" height="120" loading="lazy"></li><li class="r-fsra"><img src="assets/reg/fsra.webp" alt="FSRA, Financial Services Regulatory Authority, ADGM" width="458" height="120" loading="lazy"></li><li class="r-cbuae"><img src="assets/reg/cbuae.webp" alt="CBUAE, Central Bank of the UAE" width="497" height="120" loading="lazy"></li></ul></div></div>
 </section>
-<div class="statwrap"><div class="wrap"><div class="statcard"><div class="st"><span class="sti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></span><div><b>10+</b><span>years in legal practice</span></div></div><div class="st"><span class="sti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg></span><div><b>10+</b><span>licences secured</span></div></div><div class="st"><span class="sti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M12 2 20 7H4z"/></svg></span><div><b>5</b><span>UAE regulators covered</span></div></div><div class="st"><span class="sti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg></span><div><b>25+</b><span>banking and industry partners</span></div></div><div class="st"><span class="sti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></span><div><b>5.0</b><span>rating on Google</span></div></div></div></div></div>
+<div class="statwrap"><div class="wrap"><div class="statcard"><div class="st"><span class="sti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></span><div><b>10+</b><span>years in legal practice</span></div></div><a class="st" href="#proof"><span class="sti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg></span><div><b>10+</b><span>licences secured</span></div></a><div class="st"><span class="sti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M12 2 20 7H4z"/></svg></span><div><b>5</b><span>UAE regulators covered</span></div></div><div class="st"><span class="sti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg></span><div><b>25+</b><span>banking and industry partners</span></div></div><div class="st"><span class="sti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></span><div><b>5.0</b><span>rating on Google</span></div></div></div></div></div>
 
 </div></div>
 
@@ -1117,7 +1146,7 @@ h1,h2,h3,.big{letter-spacing:-.015em}
  <div class="wrap">
   <div class="lbl">The five UAE routes</div>
   <h2 class="big">VARA, ADGM, DIFC, CMA or CBUAE? <span class="gtxt">We'll tell you which fits.</span></h2>
-  <p class="sub">Each regulator covers different places, activities and budgets, and picking the wrong one can cost you months. Tell us what you're building and a crypto lawyer tells you the right route, the full cost and the timeline. Your 30-minute discovery call is free.</p>
+  <p class="sub"><span class="ph-x">Each regulator covers different places, activities and budgets, and picking the wrong one can cost you months. </span>Tell us what you're building and a crypto lawyer tells you the right route, the full cost and the timeline. Your 30-minute discovery call is free.</p>
   <div class="rt rv" role="table" aria-label="UAE crypto regulators">
   <div class="rt-head" role="row"><span>Regulator</span><span>Best for</span><span>What we handle for you</span><span></span></div>
   <div class="rt-row hl" role="row">
@@ -1246,6 +1275,24 @@ h1,h2,h3,.big{letter-spacing:-.015em}
 
 
 </main>
+<script>/* 25 Dec: section order and length per page type and screen, set from scroll depth and presses. A link to a section (#process, #services, #proof, #routes, #faq) always shows it, right under the first screen. */
+(function(){
+ var $=function(i){return document.getElementById(i)},main=document.querySelector("main"),phone=matchMedia("(max-width:759px)").matches;
+ var s=(new URLSearchParams(location.search).get("s")||"").toLowerCase(),h=location.hash.slice(1);
+ document.documentElement.setAttribute("data-v",s);
+ if(!$("questions")){ if(phone&&$("process")&&h!=="process")$("process").hidden=true; return; }
+ var A={questions:$("questions"),stage:$("stage"),services:$("services"),proof:$("proof"),why:$("why-photo").closest("section"),routes:$("routes"),costs:$("costs"),stall:$("stall"),process:$("process"),faq:$("faq"),fin:main.querySelector("section.final")};
+ var P={"":["questions","proof","routes","faq"],cost:["costs","questions","proof","faq"],adgm:["routes","questions","proof","faq"],setup:["questions","services","proof","faq"],token:["services","questions","proof","faq"],cbuae:["services","questions","proof","faq"],stage2:["stall","proof","faq"]};
+ var D={"":["questions","services","proof","faq","routes","costs"],cost:["costs","questions","services","proof","faq"],adgm:["routes","questions","services","proof","faq"],stage2:["stage","stall","proof","faq"]};
+ var L=((phone?P:D)[s]||(phone?P:D)[""]).slice();
+ if(A[h]){L=L.filter(function(k){return k!==h});L.unshift(h);}
+ L.push("fin");
+ L.forEach(function(k){main.appendChild(A[k])});
+ Object.keys(A).forEach(function(k){if(L.indexOf(k)<0)A[k].hidden=true;});
+ var F={setup:["setup","bank","vara"],token:["token","adgm_difc"],cbuae:["cbuae","bank"]}[s];
+ if(phone&&F&&h!=="services")[].forEach.call(A.services.querySelectorAll(".svc"),function(c){var b=c.querySelector("[data-wa]");if(b&&F.indexOf(b.getAttribute("data-svc"))<0)c.hidden=true;else if(b&&b.getAttribute("data-svc")===F[0])c.parentNode.insertBefore(c,c.parentNode.firstChild);});
+ if(A[h])window.addEventListener("load",function(){A[h].scrollIntoView()});
+})();</script>
 
 <footer><div class="wrap">
  <p class="f-info">CRYPTOVERSE Legal Consultancy FZ LLE · One Business Centre, Level 38, Media One Tower, Dubai Media City, Dubai, UAE · Trade licence no. 18371/2022, Fujairah Creative City Media Free Zone · <a href="tel:+971522352234" data-track="phone" data-loc="office">+971 52 235 2234</a> · <a href="mailto:info@cryptoverselawyers.io">info@cryptoverselawyers.io</a></p>
@@ -1295,7 +1342,7 @@ h1,h2,h3,.big{letter-spacing:-.015em}
   final:"Hi Cryptoverse, I'd like to know my licence route and costs."
  };
  var HERO={
-  vara:{pill:"VARA licensing · Dubai, UAE",title:"Your <span>VARA licence</span>, handled",lead:"You run your business. We prepare your VARA file and deal with the regulator for you. Clear costs, clear steps, no guesswork.",svc:"vara",cta:"Ask about a VARA application"},
+  vara:{pill:"VARA licensing · Dubai, UAE",title:"Your <span>VARA licence</span>, handled",lead:"You run your business. We prepare your VARA file and deal with the regulator for you. Clear costs, clear steps, no guesswork.",svc:"vara_costs",cta:"Get my exact costs"},
   stage2:{pill:"VARA Stage 2 · Dubai, UAE",title:"Your <span>Stage 2 file</span>, done right",lead:"You have your Approval to Incorporate. We prepare the full licence file and answer the regulator's questions for you, subject to our assessment.",svc:"st_ati",cta:"Ask about Stage 2 support"},
   setup:{pill:"Crypto company setup · Dubai, UAE",title:"Your <span>crypto company</span> in Dubai, set up right",lead:"The right free zone, licence and bank account, in the right order. You make the decisions. We handle the rest.",svc:"setup"},
   adgm:{pill:"VARA · CMA · DFSA · FSRA · CBUAE",title:"Find the <span>right UAE licence</span> for you",lead:"Five regulators, five sets of rules. Tell us what you're building and get a clear answer on one free call.",svc:"compare"},
