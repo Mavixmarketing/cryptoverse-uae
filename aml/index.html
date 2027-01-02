@@ -1224,7 +1224,9 @@ html[data-v="token"] #questions .qa[data-svc="q_bank"]{display:none!important}
   modal.classList.add("open"); document.addEventListener("keydown",escClose);
   setTimeout(function(){ var b=modal.querySelector("#wa-open"); if(b) b.focus(); },50);
  }
- function waUrl(svc){ return "https://wa.me/"+WA+"?text="+encodeURIComponent((MSG[svc]||MSG.general)+"\nYou can call me on this number.\n\n(Ref "+ref+")"); }
+ var BIZ={licence:"The business I want to open (exchange, broker, custody, other): ",setup:"The business I want to open: ",own:"My business: ",trade:"What I want to trade: "};
+ var BIZ_FOR={aml:"own",aml_costs:"own",aml_cost:"own",vara_costs:"licence",vara:"licence",cost_sheet:"licence",q_cost:"licence",q_licence:"licence",q_abroad:"licence",st_explore:"licence",general:"licence",hero:"licence",final:"licence",compare:"licence",adgm_difc:"licence",process:"licence",setup:"setup"};
+ function waUrl(svc){ var m=MSG[svc]?svc:"general",z=BIZ[BIZ_FOR[m]]; return "https://wa.me/"+WA+"?text="+encodeURIComponent(MSG[m]+(z?"\n"+z:"")+"\nYou can call me on this number.\n\n(Ref "+ref+")"); }
  document.querySelectorAll("[data-wa]").forEach(function(a){
   function upd(){ a.href=waUrl(a.getAttribute("data-svc")); }
   upd(); a.target="_blank"; a.rel="noopener";
